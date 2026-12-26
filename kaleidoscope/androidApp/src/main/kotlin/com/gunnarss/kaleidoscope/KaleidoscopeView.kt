@@ -29,7 +29,10 @@ class KaleidoscopeView(
             scene.stir(-distanceX / width, distanceY / width)
             return true
         }
-    })
+    }).apply {
+        // A slow tap is still a tap.
+        setIsLongpressEnabled(false)
+    }
 
     /** A square bitmap with a 2x2 grid of photos. */
     @Volatile

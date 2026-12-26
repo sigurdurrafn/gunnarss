@@ -197,7 +197,9 @@ internal fun fft(real: FloatArray, imaginary: FloatArray) {
         for (k in 0 until half) {
             val c = cos(step * k).toFloat()
             val s = sin(step * k).toFloat()
-            for (a in k until n step length) {
+            // A stepped range would allocate here, thousands of times per second.
+            var a = k
+            while (a < n) {
                 val b = a + half
                 val re = real[b] * c - imaginary[b] * s
                 val im = real[b] * s + imaginary[b] * c
@@ -205,6 +207,7 @@ internal fun fft(real: FloatArray, imaginary: FloatArray) {
                 imaginary[b] = imaginary[a] - im
                 real[a] += re
                 imaginary[a] += im
+                a += length
             }
         }
         length *= 2
